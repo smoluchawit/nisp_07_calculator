@@ -14,23 +14,29 @@ buttons.forEach(button => {
         }
         
         if (e.target.classList.contains('operator')) {
-            if (value === '+' || value === '-') { // Dodano minus
-                operator = value;
-                previousInput = currentInput;
-                currentInput = '';
-            }
+            operator = value; // Teraz zbiera +, -, *, /
+            previousInput = currentInput;
+            currentInput = '';
             return;
         }
 
         if (e.target.classList.contains('equal-sign')) {
             const prev = parseFloat(previousInput);
             const current = parseFloat(currentInput);
-            
-            if (operator === '+') currentInput = String(prev + current);
-            if (operator === '-') currentInput = String(prev - current); // Obliczenie minusa
+            if (isNaN(prev) || isNaN(current)) return;
+
+            switch (operator) {
+                case '+': currentInput = String(prev + current); break;
+                case '-': currentInput = String(prev - current); break;
+                case '*': currentInput = String(prev * current); break;
+                case '/': 
+                    currentInput = current === 0 ? "Błąd" : String(prev / current); 
+                    break;
+            }
             
             display.value = currentInput;
             operator = null;
+            previousInput = '';
             return;
         }
 
