@@ -9,5 +9,5 @@ button:hover { background-color: #ddd; }
 .operator:hover { background-color: #e08300; }
 .all-clear { grid-column: span 2; background-color: #ff3b30; color: white; }
 .all-clear:hover { background-color: #e0352b; }
-.equal-sign { grid-column: span 2; background-color: #34c759; color: white; }
+.equal-sign { background-color: #34c759; color: white; }
 .equal-sign:hover { background-color: #2eb14e; }
