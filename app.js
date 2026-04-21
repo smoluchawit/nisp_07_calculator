@@ -14,8 +14,8 @@ buttons.forEach(button => {
         }
         
         if (e.target.classList.contains('operator')) {
-            if (value === '+') { 
-                operator = '+';
+            if (value === '+' || value === '-') { // Dodano minus
+                operator = value;
                 previousInput = currentInput;
                 currentInput = '';
             }
@@ -23,11 +23,14 @@ buttons.forEach(button => {
         }
 
         if (e.target.classList.contains('equal-sign')) {
-            if (operator === '+') {
-                currentInput = String(parseFloat(previousInput) + parseFloat(currentInput));
-                display.value = currentInput;
-                operator = null;
-            }
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+            
+            if (operator === '+') currentInput = String(prev + current);
+            if (operator === '-') currentInput = String(prev - current); // Obliczenie minusa
+            
+            display.value = currentInput;
+            operator = null;
             return;
         }
 
